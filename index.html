@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SL IMPACT LIMITED | Structure &amp; Logic for Impact</title>
+  <meta name="description" content="SL IMPACT LIMITED — Multi-disciplinary consulting in Research &amp; Data Analytics, Civil &amp; Architectural Engineering, and Enterprise Technology Solutions in Kenya. Reg. No. PVT-8LU7MJ6Y." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B2545',
+            teal: '#007A7A',
+            slatebrand: '#4A5568',
+            lightbg: '#F0F6F7'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo Branding -->
+        <a href="#home" class="flex items-center gap-3">
+          <img src="logo.png" alt="SL IMPACT LIMITED Logo" class="h-12 w-auto object-contain" />
+          <div class="hidden sm:block">
+            <span class="block text-xl font-bold tracking-tight text-navy leading-none">SL IMPACT <span class="text-teal">LIMITED</span></span>
+            <span class="block text-[10px] font-semibold tracking-widest text-slatebrand uppercase mt-1">Structure &amp; Logic for Impact</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-navy">
+          <a href="#about" class="hover:text-teal transition">About Us</a>
+          <a href="#divisions" class="hover:text-teal transition">Our Divisions</a>
+          <a href="#methodology" class="hover:text-teal transition">Methodology</a>
+          <a href="#leadership" class="hover:text-teal transition">Leadership</a>
+          <a href="#corporate-info" class="hover:text-teal transition">Corporate Info</a>
+          <a href="#contact" class="bg-navy text-white px-5 py-2.5 rounded-md hover:bg-teal transition shadow-sm">Contact Us</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-navy hover:text-teal focus:outline-none" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3 font-medium text-navy shadow-inner">
+      <a href="#about" class="block py-2 hover:text-teal">About Us</a>
+      <a href="#divisions" class="block py-2 hover:text-teal">Our Divisions</a>
+      <a href="#methodology" class="block py-2 hover:text-teal">Methodology</a>
+      <a href="#leadership" class="block py-2 hover:text-teal">Leadership</a>
+      <a href="#corporate-info" class="block py-2 hover:text-teal">Corporate Info</a>
+      <a href="#contact" class="block text-center bg-navy text-white py-2.5 rounded-md hover:bg-teal">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-navy text-white overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#007A7A_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-teal/20 text-teal border border-teal/30 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+          Reg. No. PVT-8LU7MJ6Y • Registered November 2023
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+          Structure. Logic. <span class="text-teal">Impact.</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8">
+          A Kenyan multi-disciplinary consulting, engineering, and enterprise technology firm integrating quantitative analytics, civil infrastructure, renewable energy, and digital systems into measurable, sustainable outcomes.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#divisions" class="bg-teal hover:bg-teal/90 text-white font-semibold px-7 py-3.5 rounded-md transition shadow-md">
+            Our Divisions &amp; Services
+          </a>
+          <a href="#contact" class="border border-white/40 hover:border-white text-white font-semibold px-7 py-3.5 rounded-md transition">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Overview, Mission & Vision -->
+  <section id="about" class="py-20 sm:py-24 bg-lightbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal">Who We Are</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-6">Corporate Overview</h2>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            <strong>SL IMPACT LIMITED</strong> is an active Kenyan Private Limited Company established to bridge the gap between rigorous analytical insight, physical infrastructure execution, and modern digital transformation.
+          </p>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Rather than treating data, engineering, renewable energy, and enterprise IT as isolated functions, we integrate them into cohesive, high-value solutions tailored to complex institutional, governmental, and commercial challenges.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            We partner with national and county governments, non-governmental organizations (NGOs), development agencies, research and academic institutions, and private enterprises across Kenya and East Africa.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white p-8 rounded-lg shadow-sm border-l-4 border-navy">
+            <h3 class="text-xs font-bold tracking-widest uppercase text-navy mb-2">OUR VISION</h3>
+            <p class="text-gray-700 leading-relaxed text-lg font-medium">
+              To be Africa's premier multi-disciplinary partner, bridging structure and logic to drive sustainable, high-impact growth.
+            </p>
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-sm border-l-4 border-teal">
+            <h3 class="text-xs font-bold tracking-widest uppercase text-teal mb-2">OUR MISSION</h3>
+            <p class="text-gray-700 leading-relaxed text-lg font-medium">
+              To deliver transformative, evidence-driven solutions through the precision of engineering, the power of applied research and clean energy, and the innovation of enterprise technology.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="mt-16">
+        <h3 class="text-center text-xs font-bold tracking-widest uppercase text-teal mb-8">Our Core Values</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">1</div>
+            <h4 class="font-bold text-navy mb-2">Integrity</h4>
+            <p class="text-sm text-gray-600">Strict ethical standards, financial transparency, and full regulatory compliance across all public and private engagements.</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-teal font-bold mb-4">2</div>
+            <h4 class="font-bold text-navy mb-2">Precision</h4>
+            <p class="text-sm text-gray-600">Empirical accuracy and technical rigor across every architectural blueprint, econometric model, and software system.</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">3</div>
+            <h4 class="font-bold text-navy mb-2">Innovation</h4>
+            <p class="text-sm text-gray-600">Continuous adoption of modern analytical tools, clean renewable energy, and scalable digital systems.</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-teal font-bold mb-4">4</div>
+            <h4 class="font-bold text-navy mb-2">Sustainable Impact</h4>
+            <p class="text-sm text-gray-600">Designing infrastructure, policy models, and enterprise IT that produce lasting social and economic value.</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">5</div>
+            <h4 class="font-bold text-navy mb-2">Collaboration</h4>
+            <p class="text-sm text-gray-600">Multi-disciplinary teamwork and strategic institutional partnerships that amplify client outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategic Service Portfolio (Divisions) -->
+  <section id="divisions" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Capabilities &amp; Services</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">Strategic Service Portfolio</h2>
+        <p class="text-gray-600 text-lg">Clients may engage a single specialized division or leverage all three for integrated turnkey project delivery.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Division I -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
+          <div class="bg-navy text-white p-6 border-l-4 border-teal">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division I</span>
+            <h3 class="text-xl font-bold mt-1">Research, Analytics &amp; Strategic Advisory</h3>
+            <p class="text-xs text-teal/80 mt-1">Lead: Stephen Kiprotich Sergon</p>
+          </div>
+          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Advanced Data Analytics &amp; Quantitative Research</h4>
+              <p class="text-gray-600">Stata, R, Python, and QGIS spatial analysis; KoboToolbox and ODK digital survey deployment; econometric modeling; impact evaluations.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Applied Economics Consulting</h4>
+              <p class="text-gray-600">Policy analysis, socioeconomic research, agricultural value chain diagnostics, and sustainability assessments.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Renewable Energy Resourcing &amp; Geo-Solar</h4>
+              <p class="text-gray-600">Work readiness, solar product resourcing, technical feasibility, system modeling, and green energy project integration.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Strategic Partnerships &amp; Grant Writing</h4>
+              <p class="text-gray-600">Drafting MoUs, collaborative agreements, institutional accreditation docs, and competitive grant proposals.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy mb-1">Project Management &amp; Institutional Logistics</h4>
+              <p class="text-gray-600">Coordination of multi-disciplinary conferences, academic symposiums, stakeholder workshops, and national skills events.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Division II -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
+          <div class="bg-navy text-white p-6 border-l-4 border-teal">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division II</span>
+            <h3 class="text-xl font-bold mt-1">Infrastructure &amp; Architectural Design</h3>
+            <p class="text-xs text-teal/80 mt-1">Lead: Kevin Kipkoros Kiptui (Civil Engineer)</p>
+          </div>
+          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Civil &amp; Structural Engineering</h4>
+              <p class="text-gray-600">Engineering design, structural analysis, and execution for commercial, residential, and industrial builds matching NCA standards.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Architectural Design &amp; Space Optimization</h4>
+              <p class="text-gray-600">Modern blueprints, functional layouts, spatial optimization, aesthetics, and sustainable building compliance.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Site Preparation &amp; Earthworks</h4>
+              <p class="text-gray-600">Land surveying, topographical assessment, site grading, stormwater drainage, and foundation preparation.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Construction Supervision &amp; Project Management</h4>
+              <p class="text-gray-600">End-to-end site oversight, contract administration, budget compliance, safety protocols, and rigorous quality control.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy mb-1">Structural Audits &amp; Refurbishment</h4>
+              <p class="text-gray-600">Structural integrity and safety compliance assessments, retrofitting, renovation, and structural modernization.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Division III -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
+          <div class="bg-navy text-white p-6 border-l-4 border-teal">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division III</span>
+            <h3 class="text-xl font-bold mt-1">Technology &amp; Enterprise Solutions</h3>
+            <p class="text-xs text-teal/80 mt-1">Lead: Collins Kiplagat (Computer Scientist)</p>
+          </div>
+          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Custom Enterprise Application Development</h4>
+              <p class="text-gray-600">Bespoke software and ERP customization, specializing in Microsoft Dynamics 365 Business Central (AL codeunits, pages, reporting).</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Digital Transformation &amp; IT Strategy Consulting</h4>
+              <p class="text-gray-600">Virtual CIO (vCIO) advisory services to modernize organizational workflows and align technology with business growth.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Cloud Infrastructure &amp; DevOps Solutions</h4>
+              <p class="text-gray-600">Secure cloud migrations, server provisioning, continuous integration &amp; deployment (CI/CD) pipelines, and DevOps workflows.</p>
+            </div>
+            <div class="border-b border-gray-100 pb-3">
+              <h4 class="font-bold text-navy mb-1">Cybersecurity &amp; Compliance Assessments</h4>
+              <p class="text-gray-600">Multi-layered security defenses, vulnerability testing, identity access management, and strict data protection compliance.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy mb-1">Website Design, Development &amp; Managed IT</h4>
+              <p class="text-gray-600">Responsive websites, institutional portals, domain/DNS management, corporate email setup, and 24/7 IT helpdesk support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrated Delivery Methodology -->
+  <section id="methodology" class="py-20 sm:py-24 bg-navy text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Our Approach</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Integrated Delivery Methodology</h2>
+        <p class="text-gray-300">A disciplined four-stage project lifecycle ensuring empirical accuracy, structural integrity, and digital excellence.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
+          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">01</div>
+          <h3 class="font-bold text-lg mb-2">Discovery &amp; Diagnostics</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">Stakeholder consultations, baseline site or systems audits, regulatory review, and clear KPI definition.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
+          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">02</div>
+          <h3 class="font-bold text-lg mb-2">Technical Design &amp; Modeling</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">Development of econometric models, Geo-Solar feasibility designs, architectural/structural blueprints, or software specs.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
+          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">03</div>
+          <h3 class="font-bold text-lg mb-2">Execution &amp; Integration</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">Agile implementation, supervised civil works, digital data collection, or enterprise deployment with continuous QA.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
+          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">04</div>
+          <h3 class="font-bold text-lg mb-2">Evaluation &amp; Handover</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">Empirical verification of outcomes, comprehensive documentation, client team training, and post-delivery support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section id="leadership" class="py-20 sm:py-24 bg-lightbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Leadership Team</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Core Practice Leads</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
+          <h3 class="text-xl font-bold text-navy">Stephen Kiprotich Sergon</h3>
+          <p class="text-sm font-semibold text-teal mt-1 mb-4">Director, Shareholder &amp; Practice Lead — Research, Analytics &amp; Advisory</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Agricultural &amp; Applied Economist and quantitative analyst proficient in Stata, R, Python, QGIS, and KoboToolbox. Experienced in institutional research coordination, grant mobilization, value chain analysis, and Geo-Solar advisory.
+          </p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
+          <h3 class="text-xl font-bold text-navy">Kevin Kipkoros Kiptui</h3>
+          <p class="text-sm font-semibold text-teal mt-1 mb-4">Lead — Infrastructure &amp; Architectural Design Division</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Civil Engineer specializing in structural design, architectural planning, site earthworks, construction supervision, structural audits, and NCA-compliant civil infrastructure execution.
+          </p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
+          <h3 class="text-xl font-bold text-navy">Collins Kiplagat</h3>
+          <p class="text-sm font-semibold text-teal mt-1 mb-4">Lead — Technology &amp; Enterprise Solutions Practice</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Computer Scientist specializing in enterprise software engineering, ERP systems integration, cloud infrastructure, DevOps automation, cybersecurity, and institutional web systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Information -->
+  <section id="corporate-info" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Official Particulars</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Corporate Information</h2>
+      </div>
+
+      <div class="bg-lightbg rounded-xl overflow-hidden border border-gray-200">
+        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+          <div class="p-8 space-y-4">
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Registered Company Name</span>
+              <span class="font-bold text-navy text-lg">SL IMPACT LIMITED</span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">BRS Registration Number</span>
+              <span class="font-semibold text-gray-800">PVT-8LU7MJ6Y (Active)</span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Date of Incorporation</span>
+              <span class="font-semibold text-gray-800">November 21, 2023 (Republic of Kenya)</span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Registered Business Activity</span>
+              <span class="font-semibold text-gray-800">Other Service Activities (ISIC Sector S, Class 9609)</span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Nominal Share Capital</span>
+              <span class="font-semibold text-gray-800">KES 100,000.00 (Ordinary Shares)</span>
+            </div>
+          </div>
+
+          <div class="p-8 space-y-4">
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Registered Physical Address</span>
+              <p class="text-gray-800 leading-snug">Fortsmith Road, Uthiru, Kabete, Westlands District, Nairobi County, Kenya</p>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Postal Address</span>
+              <p class="text-gray-800 leading-snug">G4S–ABC Place, Waiyaki Way (ABC Total Petrol Station Building), 00200 City Square, Nairobi</p>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Director &amp; Beneficial Owner</span>
+              <span class="font-semibold text-gray-800">Stephen Kiprotich Sergon</span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase text-teal">Primary Sectors Served</span>
+              <p class="text-gray-800 text-sm">Governments, International NGOs, Universities &amp; Research Institutions, Commercial Enterprises</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 sm:py-24 bg-lightbg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-navy text-white rounded-2xl p-8 sm:p-12 md:p-16 grid md:grid-cols-2 gap-12 items-center shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="relative z-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal">Get In Touch</span>
+          <h2 class="text-3xl font-bold mt-2 mb-4">Partner with SL IMPACT LIMITED</h2>
+          <p class="text-gray-300 text-sm leading-relaxed mb-8">
+            Reach out for consulting tenders, engineering designs, Geo-Solar advisory, quantitative analytics, or enterprise IT solutions.
+          </p>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-center gap-3">
+              <span class="text-teal font-bold">Email:</span>
+              <a href="mailto:slimpact2023@gmail.com" class="hover:underline text-gray-200">slimpact2023@gmail.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-teal font-bold">Phone:</span>
+              <a href="tel:+254702807709" class="hover:underline text-gray-200">0702807709</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-teal font-bold">Location:</span>
+              <span class="text-gray-200">Kenya</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-teal font-bold">Registration:</span>
+              <span class="text-gray-200">PVT-8LU7MJ6Y</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white text-gray-800 p-8 rounded-xl shadow-md relative z-10">
+          <form action="mailto:slimpact2023@gmail.com" method="POST" enctype="text/plain" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy mb-1">Full Name / Organization</label>
+              <input type="text" name="Name" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Your name or organization" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy mb-1">Email Address</label>
+              <input type="email" name="Email" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy mb-1">Division of Interest</label>
+              <select name="Division" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal bg-white">
+                <option>Research, Analytics &amp; Strategic Advisory</option>
+                <option>Infrastructure &amp; Architectural Design</option>
+                <option>Technology &amp; Enterprise Solutions</option>
+                <option>Integrated Multi-Division Project</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy mb-1">Message / Request Brief</label>
+              <textarea name="Message" rows="3" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Briefly describe your project or request..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-teal hover:bg-navy text-white font-bold py-3 rounded-md transition shadow-sm">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy border-t border-white/10 text-gray-400 py-10 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+      <div>
+        <p class="font-bold text-white text-base">SL IMPACT LIMITED</p>
+        <p class="text-xs text-gray-400 mt-1">Structure &amp; Logic for Impact  •  Reg. No. PVT-8LU7MJ6Y</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p>&copy; 2026 SL IMPACT LIMITED. All Rights Reserved.</p>
+        <p class="text-xs text-gray-500 mt-1">Kenya</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu JS Script -->
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      } else {
+        icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+      }
+    });
+
+    // Close menu when link is clicked
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      });
+    });
+  </script>
+</body>
+</html>
