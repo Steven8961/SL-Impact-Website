@@ -3,489 +3,1483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SL IMPACT LIMITED | Structure &amp; Logic for Impact</title>
-  <meta name="description" content="SL IMPACT LIMITED — Multi-disciplinary consulting in Research &amp; Data Analytics, Civil &amp; Architectural Engineering, and Enterprise Technology Solutions in Kenya. Reg. No. PVT-8LU7MJ6Y." />
+  <title>SL IMPACT LIMITED | Research, Data Analytics &amp; Strategic Advisory — Kenya</title>
+  <meta name="description" content="SL IMPACT LIMITED is a Kenyan research, survey operations, monitoring &amp; evaluation, and geospatial advisory firm putting rigorous evidence at the heart of critical decision-making across Kenya." />
+
+  <!-- Editorial Typography: Newsreader (Dalberg-inspired authoritative serif) & Inter (crisp executive sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: '#0B2545',
-            teal: '#007A7A',
-            slatebrand: '#4A5568',
-            lightbg: '#F0F6F7'
+            navy: {
+              DEFAULT: '#0A2240',
+              dark: '#061529',
+              light: '#143866'
+            },
+            tealBrand: {
+              DEFAULT: '#007A7A',
+              dark: '#005C5C',
+              soft: '#EBF5F5',
+              bright: '#2DD4BF'
+            },
+            stonePaper: '#F7F8F7',
+            ink: '#1A2433',
+            muted: '#4B5565'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
-</head>
-<body class="bg-white text-gray-800 font-sans antialiased">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <style>
+    /* Editorial hairline utilities & refined transitions */
+    .editorial-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(10, 34, 64, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 34, 64, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .dark-atlas-bg {
+      background-color: #0A2240;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(0, 122, 122, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 10% 90%, rgba(20, 56, 102, 0.65) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Smooth accordion content reveal */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-body {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Scroll reveal with safe motion handling */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .accordion-body {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-tealBrand selection:text-white overflow-x-hidden">
+
+  <!-- ==================== 1. EDITORIAL NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
-        <!-- Logo Branding -->
-        <a href="#home" class="flex items-center gap-3">
-          <img src="logo.png" alt="SL IMPACT LIMITED Logo" class="h-12 w-auto object-contain" />
-          <div class="hidden sm:block">
-            <span class="block text-xl font-bold tracking-tight text-navy leading-none">SL IMPACT <span class="text-teal">LIMITED</span></span>
-            <span class="block text-[10px] font-semibold tracking-widest text-slatebrand uppercase mt-1">Structure &amp; Logic for Impact</span>
+      <div class="flex items-center justify-between h-18 sm:h-20 py-3">
+        <!-- Wordmark -->
+        <a href="#about" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-navy flex items-center justify-center group-hover:bg-tealBrand transition-colors">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="3" y="15" width="4.5" height="10" rx="1" fill="currentColor" opacity="0.55" />
+              <rect x="11.75" y="9" width="4.5" height="16" rx="1" fill="#2DD4BF" />
+              <rect x="20.5" y="3" width="4.5" height="22" rx="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-sans font-bold text-base sm:text-lg tracking-[0.06em] text-navy">
+              SL IMPACT <span class="font-medium text-tealBrand">LIMITED</span>
+            </span>
+            <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
+              Structure &amp; Logic for Impact
+            </span>
           </div>
         </a>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-navy">
-          <a href="#about" class="hover:text-teal transition">About Us</a>
-          <a href="#divisions" class="hover:text-teal transition">Our Divisions</a>
-          <a href="#methodology" class="hover:text-teal transition">Methodology</a>
-          <a href="#leadership" class="hover:text-teal transition">Leadership</a>
-          <a href="#corporate-info" class="hover:text-teal transition">Corporate Info</a>
-          <a href="#contact" class="bg-navy text-white px-5 py-2.5 rounded-md hover:bg-teal transition shadow-sm">Contact Us</a>
+        <!-- Desktop Navigation (Ordered to match page architecture) -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">About</a>
+          <a href="#sectors" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Sectors</a>
+          <a href="#capabilities" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">What We Do</a>
+          <a href="#standards" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Quality Standards</a>
+          <a href="#readiness" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Partner With Us</a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-tealBrand transition-colors">
+            Contact Us
+          </a>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 text-navy hover:text-teal focus:outline-none" aria-label="Toggle Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-navy hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-tealBrand"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle menu"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3 font-medium text-navy shadow-inner">
-      <a href="#about" class="block py-2 hover:text-teal">About Us</a>
-      <a href="#divisions" class="block py-2 hover:text-teal">Our Divisions</a>
-      <a href="#methodology" class="block py-2 hover:text-teal">Methodology</a>
-      <a href="#leadership" class="block py-2 hover:text-teal">Leadership</a>
-      <a href="#corporate-info" class="block py-2 hover:text-teal">Corporate Info</a>
-      <a href="#contact" class="block text-center bg-navy text-white py-2.5 rounded-md hover:bg-teal">Contact Us</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-stonePaper hover:text-navy">About</a>
+      <a href="#sectors" class="mobile-nav-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-stonePaper hover:text-navy">Sectors We Serve</a>
+      <a href="#capabilities" class="mobile-nav-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-stonePaper hover:text-navy">What We Do</a>
+      <a href="#standards" class="mobile-nav-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-stonePaper hover:text-navy">Quality Standards</a>
+      <a href="#readiness" class="mobile-nav-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-stonePaper hover:text-navy">Partner With Us</a>
+      <a href="#contact" class="mobile-nav-link block w-full text-center mt-3 px-4 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-tealBrand transition-colors">
+        Contact Us
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative bg-navy text-white overflow-hidden py-24 sm:py-32">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#007A7A_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-3xl">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
-          Structure. Logic. <span class="text-teal">Impact.</span>
-        </h1>
-        <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8">
-          A Kenyan multi-disciplinary consulting, engineering, and enterprise technology firm integrating quantitative analytics, civil infrastructure, renewable energy, and digital systems into measurable, sustainable outcomes.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#divisions" class="bg-teal hover:bg-teal/90 text-white font-semibold px-7 py-3.5 rounded-md transition shadow-md">
-            Our Divisions &amp; Services
-          </a>
-          <a href="#contact" class="border border-white/40 hover:border-white text-white font-semibold px-7 py-3.5 rounded-md transition">
-            Get in Touch
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Corporate Overview, Mission & Vision -->
-  <section id="about" class="py-20 sm:py-24 bg-lightbg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal">Who We Are</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-6">Corporate Overview</h2>
-          <p class="text-gray-700 leading-relaxed mb-6">
-            <strong>SL IMPACT LIMITED</strong> is an active Kenyan Private Limited Company established to bridge the gap between rigorous analytical insight, physical infrastructure execution, and modern digital transformation.
-          </p>
-          <p class="text-gray-700 leading-relaxed mb-6">
-            Rather than treating data, engineering, renewable energy, and enterprise IT as isolated functions, we integrate them into cohesive, high-value solutions tailored to complex institutional, governmental, and commercial challenges.
-          </p>
-          <p class="text-gray-700 leading-relaxed">
-            We partner with national and county governments, non-governmental organizations (NGOs), development agencies, research and academic institutions, and private enterprises across Kenya and East Africa.
-          </p>
-        </div>
-
-        <div class="lg:col-span-7 space-y-6">
-          <div class="bg-white p-8 rounded-lg shadow-sm border-l-4 border-navy">
-            <h3 class="text-xs font-bold tracking-widest uppercase text-navy mb-2">OUR VISION</h3>
-            <p class="text-gray-700 leading-relaxed text-lg font-medium">
-              To be Africa's premier multi-disciplinary partner, bridging structure and logic to drive sustainable, high-impact growth.
-            </p>
+  <main>
+    <!-- ==================== 2. INTRODUCTORY SECTION: ABOUT SL IMPACT LIMITED ==================== -->
+    <section id="about" class="relative bg-white editorial-grid-bg border-b border-slate-200">
+      <!-- Top Editorial Hero Statement (Dalberg-style high-conviction opener) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 lg:pt-24 pb-12 lg:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand mb-5">
+              <span class="w-8 h-[1.5px] bg-tealBrand"></span>
+              About SL IMPACT LIMITED &bull; Kenya
+            </div>
+            <h1 class="font-serif font-medium text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] tracking-[-0.015em] text-navy">
+              Putting <span class="italic text-tealBrand">rigorous evidence</span> at the heart of critical decision-making.
+            </h1>
           </div>
-          <div class="bg-white p-8 rounded-lg shadow-sm border-l-4 border-teal">
-            <h3 class="text-xs font-bold tracking-widest uppercase text-teal mb-2">OUR MISSION</h3>
-            <p class="text-gray-700 leading-relaxed text-lg font-medium">
-              To deliver transformative, evidence-driven solutions through the precision of engineering, the power of applied research and clean energy, and the innovation of enterprise technology.
+          <div class="lg:col-span-4 lg:pb-2">
+            <p class="text-sm sm:text-base text-muted leading-relaxed border-l-2 border-tealBrand pl-5">
+              A Kenyan research, survey operations, monitoring &amp; evaluation, and geospatial advisory firm turning complex field realities into clear, decision-ready insight.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Core Values -->
-      <div class="mt-16">
-        <h3 class="text-center text-xs font-bold tracking-widest uppercase text-teal mb-8">Our Core Values</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">1</div>
-            <h4 class="font-bold text-navy mb-2">Integrity</h4>
-            <p class="text-sm text-gray-600">Strict ethical standards, financial transparency, and full regulatory compliance across all public and private engagements.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-teal font-bold mb-4">2</div>
-            <h4 class="font-bold text-navy mb-2">Precision</h4>
-            <p class="text-sm text-gray-600">Empirical accuracy and technical rigor across every architectural blueprint, econometric model, and software system.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">3</div>
-            <h4 class="font-bold text-navy mb-2">Innovation</h4>
-            <p class="text-sm text-gray-600">Continuous adoption of modern analytical tools, clean renewable energy, and scalable digital systems.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-teal font-bold mb-4">4</div>
-            <h4 class="font-bold text-navy mb-2">Sustainable Impact</h4>
-            <p class="text-sm text-gray-600">Designing infrastructure, policy models, and enterprise IT that produce lasting social and economic value.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold mb-4">5</div>
-            <h4 class="font-bold text-navy mb-2">Collaboration</h4>
-            <p class="text-sm text-gray-600">Multi-disciplinary teamwork and strategic institutional partnerships that amplify client outcomes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <!-- Hairline Divider + Editorial About Narrative & Abstract Visual Atlas -->
+      <div class="border-t border-slate-200/90 bg-white/85 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left: Story & Operating Philosophy -->
+            <div class="lg:col-span-7 space-y-6 reveal">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Our Story &amp; Operating Model</p>
+              <h2 class="font-serif font-medium text-2xl sm:text-3xl lg:text-[2.1rem] leading-snug text-navy">
+                Principal-led analytical rigor backed by a nationwide vetted associate network.
+              </h2>
+              <p class="text-base text-muted leading-relaxed">
+                Incorporated in Kenya in November 2023, <strong class="font-semibold text-navy">SL IMPACT LIMITED</strong> was built to bridge a persistent gap in East African research consulting: delivering international, institutional-grade empirical precision with the speed, local fluency, and accountability of a dedicated Kenyan principal-led practice.
+              </p>
+              <p class="text-base text-muted leading-relaxed">
+                Our leadership draws directly on hands-on household survey management, econometric evaluation, and spatial validation across international research institutions and Kenyan development programs. For every mandate, senior technical leadership oversees instrument design, CAPI programming, field quality audits, and statistical cleaning directly—mobilizing vetted Kenyan field supervisors, enumerators, and specialist associates tailored to the assignment.
+              </p>
 
-  <!-- Strategic Service Portfolio (Divisions) -->
-  <section id="divisions" class="py-20 sm:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Capabilities &amp; Services</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">Strategic Service Portfolio</h2>
-        <p class="text-gray-600 text-lg">Clients may engage a single specialized division or leverage all three for integrated turnkey project delivery.</p>
-      </div>
+              <!-- Three Restrained Editorial Values (No card clutter, pure Dalberg hairlines) -->
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-slate-200">
+                <div>
+                  <span class="block font-serif text-2xl font-medium text-navy">Method-First</span>
+                  <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">
+                    Specialized by research, data, and spatial craft—deployable across diverse socio-economic sectors.
+                  </p>
+                </div>
+                <div>
+                  <span class="block font-serif text-2xl font-medium text-navy">Principal-Led</span>
+                  <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">
+                    Direct senior accountability from instrument architecture to clean, reproducible Stata delivery.
+                  </p>
+                </div>
+                <div>
+                  <span class="block font-serif text-2xl font-medium text-navy">Nationwide</span>
+                  <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">
+                    Structured to mobilize county clearances and multilingual field teams across Kenya.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-      <div class="grid lg:grid-cols-3 gap-8">
-        <!-- Division I -->
-        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
-          <div class="bg-navy text-white p-6 border-l-4 border-teal">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division I</span>
-            <h3 class="text-xl font-bold mt-1">Research, Analytics &amp; Strategic Advisory</h3>
-            <p class="text-xs text-teal/80 mt-1">Lead: Stephen Kiprotich Sergon</p>
-          </div>
-          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Advanced Data Analytics &amp; Quantitative Research</h4>
-              <p class="text-gray-600">Stata, R, Python, and QGIS spatial analysis; KoboToolbox and ODK digital survey deployment; econometric modeling; impact evaluations.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Applied Economics Consulting</h4>
-              <p class="text-gray-600">Policy analysis, socioeconomic research, agricultural value chain diagnostics, and sustainability assessments.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Renewable Energy Resourcing &amp; Geo-Solar</h4>
-              <p class="text-gray-600">Work readiness, solar product resourcing, technical feasibility, system modeling, and green energy project integration.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Strategic Partnerships &amp; Grant Writing</h4>
-              <p class="text-gray-600">Drafting MoUs, collaborative agreements, institutional accreditation docs, and competitive grant proposals.</p>
-            </div>
-            <div>
-              <h4 class="font-bold text-navy mb-1">Training &amp; Workshops</h4>
-              <p class="text-gray-600">Design and facilitation of practical training programs, technical capacity-building sessions, and stakeholder workshops.</p>
-            </div>
-          </div>
-        </div>
+            <!-- Right: Creative Bespoke SVG Visual Motif (Data, Geography & Structure) -->
+            <div class="lg:col-span-5 reveal">
+              <div class="relative rounded-2xl bg-navy text-white p-7 sm:p-9 overflow-hidden shadow-xl">
+                <!-- Subtle SVG Topographic & Data Constellation Artwork -->
+                <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 420 460" fill="none" aria-hidden="true">
+                  <circle cx="340" cy="80" r="140" stroke="#2DD4BF" stroke-width="0.8" stroke-dasharray="4 6" />
+                  <circle cx="340" cy="80" r="95" stroke="#FFFFFF" stroke-width="0.6" opacity="0.5" />
+                  <circle cx="70" cy="390" r="130" stroke="#2DD4BF" stroke-width="0.7" opacity="0.6" />
+                  <path d="M-20 300 Q 110 210, 220 265 T 450 180" stroke="#2DD4BF" stroke-width="1.2" fill="none" />
+                  <path d="M-20 330 Q 130 245, 240 295 T 450 215" stroke="#FFFFFF" stroke-width="0.7" opacity="0.45" fill="none" />
+                  <circle cx="118" cy="249" r="3.5" fill="#2DD4BF" />
+                  <circle cx="220" cy="265" r="4" fill="#FFFFFF" />
+                  <circle cx="332" cy="222" r="3.5" fill="#2DD4BF" />
+                </svg>
 
-        <!-- Division II -->
-        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
-          <div class="bg-navy text-white p-6 border-l-4 border-teal">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division II</span>
-            <h3 class="text-xl font-bold mt-1">Infrastructure &amp; Architectural Design</h3>
-            <p class="text-xs text-teal/80 mt-1">Lead: Kevin Kipkoros Kiptui (Civil Engineer)</p>
-          </div>
-          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Civil &amp; Structural Engineering</h4>
-              <p class="text-gray-600">Engineering design, structural analysis, and execution for commercial, residential, and industrial builds matching NCA standards.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Architectural Design &amp; Space Optimization</h4>
-              <p class="text-gray-600">Modern blueprints, functional layouts, spatial optimization, aesthetics, and sustainable building compliance.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Site Preparation &amp; Earthworks</h4>
-              <p class="text-gray-600">Land surveying, topographical assessment, site grading, stormwater drainage, and foundation preparation.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Construction Supervision &amp; Project Management</h4>
-              <p class="text-gray-600">End-to-end site oversight, contract administration, budget compliance, safety protocols, and rigorous quality control.</p>
-            </div>
-            <div>
-              <h4 class="font-bold text-navy mb-1">Structural Audits &amp; Refurbishment</h4>
-              <p class="text-gray-600">Structural integrity and safety compliance assessments, retrofitting, renovation, and structural modernization.</p>
-            </div>
-          </div>
-        </div>
+                <div class="relative z-10">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-tealBrand-bright">Our Guiding Ethos</p>
+                  <blockquote class="mt-5 font-serif text-2xl sm:text-[1.7rem] leading-snug text-white">
+                    &ldquo;Better decisions begin with structured inquiry, verifiable fieldwork, and transparent analytical logic.&rdquo;
+                  </blockquote>
 
-        <!-- Division III -->
-        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm flex flex-col bg-white">
-          <div class="bg-navy text-white p-6 border-l-4 border-teal">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">Division III</span>
-            <h3 class="text-xl font-bold mt-1">Technology &amp; Enterprise Solutions</h3>
-            <p class="text-xs text-teal/80 mt-1">Lead: Collins Kiplagat (Computer Scientist)</p>
-          </div>
-          <div class="p-6 space-y-5 flex-1 text-sm text-gray-700">
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Custom Enterprise Application Development</h4>
-              <p class="text-gray-600">Bespoke software and ERP customization, specializing in Microsoft Dynamics 365 Business Central (AL codeunits, pages, reporting).</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Digital Transformation &amp; IT Strategy Consulting</h4>
-              <p class="text-gray-600">Virtual CIO (vCIO) advisory services to modernize organizational workflows and align technology with business growth.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Cloud Infrastructure &amp; DevOps Solutions</h4>
-              <p class="text-gray-600">Secure cloud migrations, server provisioning, continuous integration &amp; deployment (CI/CD) pipelines, and DevOps workflows.</p>
-            </div>
-            <div class="border-b border-gray-100 pb-3">
-              <h4 class="font-bold text-navy mb-1">Cybersecurity &amp; Compliance Assessments</h4>
-              <p class="text-gray-600">Multi-layered security defenses, vulnerability testing, identity access management, and strict data protection compliance.</p>
-            </div>
-            <div>
-              <h4 class="font-bold text-navy mb-1">Website Design, Development &amp; Managed IT</h4>
-              <p class="text-gray-600">Responsive websites, institutional portals, domain/DNS management, corporate email setup, and 24/7 IT helpdesk support.</p>
+                  <div class="mt-8 pt-6 border-t border-white/15 space-y-4">
+                    <div class="flex items-start justify-between gap-4 text-sm">
+                      <span class="text-slate-300">Operating Footprint</span>
+                      <span class="font-semibold text-white text-right">Kenya (Nationwide)</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-4 text-sm">
+                      <span class="text-slate-300">Established</span>
+                      <span class="font-semibold text-white text-right">November 2023</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-4 text-sm">
+                      <span class="text-slate-300">Analytical Stack</span>
+                      <span class="font-semibold text-tealBrand-bright text-right">CAPI &bull; Stata &bull; R &bull; Python &bull; QGIS</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-8">
+                    <a href="#sectors" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-tealBrand-bright hover:text-white transition-colors">
+                      Explore the sectors we serve
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Integrated Delivery Methodology -->
-  <section id="methodology" class="py-20 sm:py-24 bg-navy text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-3xl mb-16">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Our Approach</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Integrated Delivery Methodology</h2>
-        <p class="text-gray-300">A disciplined four-stage project lifecycle ensuring empirical accuracy, structural integrity, and digital excellence.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
-          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">01</div>
-          <h3 class="font-bold text-lg mb-2">Discovery &amp; Diagnostics</h3>
-          <p class="text-sm text-gray-300 leading-relaxed">Stakeholder consultations, baseline site or systems audits, regulatory review, and clear KPI definition.</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
-          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">02</div>
-          <h3 class="font-bold text-lg mb-2">Technical Design &amp; Modeling</h3>
-          <p class="text-sm text-gray-300 leading-relaxed">Development of econometric models, Geo-Solar feasibility designs, architectural/structural blueprints, or software specs.</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
-          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">03</div>
-          <h3 class="font-bold text-lg mb-2">Execution &amp; Integration</h3>
-          <p class="text-sm text-gray-300 leading-relaxed">Agile implementation, supervised civil works, digital data collection, or enterprise deployment with continuous QA.</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 p-8 rounded-xl backdrop-blur-sm">
-          <div class="text-teal font-extrabold text-3xl tracking-tight mb-4">04</div>
-          <h3 class="font-bold text-lg mb-2">Evaluation &amp; Handover</h3>
-          <p class="text-sm text-gray-300 leading-relaxed">Empirical verification of outcomes, comprehensive documentation, client team training, and post-delivery support.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Leadership -->
-  <section id="leadership" class="py-20 sm:py-24 bg-lightbg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Leadership Team</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Core Practice Leads</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
-          <h3 class="text-xl font-bold text-navy">Stephen Kiprotich Sergon</h3>
-          <p class="text-sm font-semibold text-teal mt-1 mb-4">Director &amp; Practice Lead — Research, Analytics &amp; Advisory</p>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Agricultural &amp; Applied Economist and quantitative analyst proficient in Stata, R, Python, QGIS, and KoboToolbox. Experienced in institutional research coordination, grant mobilization, value chain analysis, and Geo-Solar advisory.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
-          <h3 class="text-xl font-bold text-navy">Kevin Kipkoros Kiptui</h3>
-          <p class="text-sm font-semibold text-teal mt-1 mb-4">Lead — Infrastructure &amp; Architectural Design Division</p>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Civil Engineer specializing in structural design, architectural planning, site earthworks, construction supervision, structural audits, and NCA-compliant civil infrastructure execution.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-navy">
-          <h3 class="text-xl font-bold text-navy">Collins Kiplagat</h3>
-          <p class="text-sm font-semibold text-teal mt-1 mb-4">Lead — Technology &amp; Enterprise Solutions Practice</p>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Computer Scientist specializing in enterprise software engineering, ERP systems integration, cloud infrastructure, DevOps automation, cybersecurity, and institutional web systems.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Corporate Information -->
-  <section id="corporate-info" class="py-20 sm:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Official Particulars</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Corporate Information</h2>
-      </div>
-
-      <div class="bg-lightbg rounded-xl overflow-hidden border border-gray-200">
-        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-          <div class="p-8 space-y-4">
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Registered Company Name</span>
-              <span class="font-bold text-navy text-lg">SL IMPACT LIMITED</span>
+    <!-- ==================== 3. SECTORS WE SERVE (DALBERG-STYLE INTERACTIVE SHOWCASE) ==================== -->
+    <section id="sectors" class="py-20 lg:py-28 bg-stonePaper border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-slate-300/80 reveal">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand mb-3">
+              <span class="w-6 h-[1.5px] bg-tealBrand"></span>
+              Cross-Sector Footprint
             </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">BRS Registration Number</span>
-              <span class="font-semibold text-gray-800">PVT-8LU7MJ6Y (Active)</span>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Date of Incorporation</span>
-              <span class="font-semibold text-gray-800">November 21, 2023 (Republic of Kenya)</span>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Registered Business Activity</span>
-              <span class="font-semibold text-gray-800">Other Service Activities (ISIC Sector S, Class 9609)</span>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Nominal Share Capital</span>
-              <span class="font-semibold text-gray-800">KES 100,000.00 (Ordinary Shares)</span>
-            </div>
+            <h2 class="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight text-navy">
+              Sectors We Serve
+            </h2>
           </div>
-
-          <div class="p-8 space-y-4">
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Registered Physical Address</span>
-              <p class="text-gray-800 leading-snug">Fortsmith Road, Uthiru, Kabete, Westlands District, Nairobi County, Kenya</p>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Postal Address</span>
-              <p class="text-gray-800 leading-snug">G4S–ABC Place, Waiyaki Way (ABC Total Petrol Station Building), 00200 City Square, Nairobi</p>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Director &amp; Beneficial Owner</span>
-              <span class="font-semibold text-gray-800">Stephen Kiprotich Sergon</span>
-            </div>
-            <div>
-              <span class="block text-xs font-bold uppercase text-teal">Primary Sectors Served</span>
-              <p class="text-gray-800 text-sm">Governments, International NGOs, Universities &amp; Research Institutions, Commercial Enterprises</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-20 sm:py-24 bg-lightbg">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-navy text-white rounded-2xl p-8 sm:p-12 md:p-16 grid md:grid-cols-2 gap-12 items-center shadow-lg relative overflow-hidden">
-        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="relative z-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal">Get In Touch</span>
-          <h2 class="text-3xl font-bold mt-2 mb-4">Partner with SL IMPACT LIMITED</h2>
-          <p class="text-gray-300 text-sm leading-relaxed mb-8">
-            Reach out for consulting tenders, engineering designs, Geo-Solar advisory, quantitative analytics, or enterprise IT solutions.
-          </p>
-          <div class="space-y-4 text-sm">
-            <div class="flex items-center gap-3">
-              <span class="text-teal font-bold">Email:</span>
-              <a href="mailto:slimpact2023@gmail.com" class="hover:underline text-gray-200">slimpact2023@gmail.com</a>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-teal font-bold">Phone:</span>
-              <a href="tel:+254702807709" class="hover:underline text-gray-200">0702807709</a>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-teal font-bold">Location:</span>
-              <span class="text-gray-200">Kenya</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-teal font-bold">Registration:</span>
-              <span class="text-gray-200">PVT-8LU7MJ6Y</span>
-            </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              We apply empirical research, primary data collection, and spatial analytics across six core socio-economic and development domains—selecting a sector below reveals how we approach its key evidence questions.
+            </p>
           </div>
         </div>
 
-        <div class="bg-white text-gray-800 p-8 rounded-xl shadow-md relative z-10">
-          <form action="mailto:slimpact2023@gmail.com" method="POST" enctype="text/plain" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-navy mb-1">Full Name / Organization</label>
-              <input type="text" name="Name" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Your name or organization" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-navy mb-1">Email Address</label>
-              <input type="email" name="Email" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="you@example.com" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-navy mb-1">Division of Interest</label>
-              <select name="Division" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal bg-white">
-                <option>Research, Analytics &amp; Strategic Advisory</option>
-                <option>Infrastructure &amp; Architectural Design</option>
-                <option>Technology &amp; Enterprise Solutions</option>
-                <option>Integrated Multi-Division Project</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-navy mb-1">Message / Request Brief</label>
-              <textarea name="Message" rows="3" required class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Briefly describe your project or request..."></textarea>
-            </div>
-            <button type="submit" class="w-full bg-teal hover:bg-navy text-white font-bold py-3 rounded-md transition shadow-sm">
-              Send Inquiry
+        <!-- Interactive Sector Explorer -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+          <!-- Left: Editorial Sector Selector List -->
+          <div class="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200 bg-white rounded-2xl overflow-hidden shadow-sm" role="tablist" aria-label="Sectors We Serve">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-sector="agriculture"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-navy text-white"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand-bright">01</span>
+                <span class="font-medium text-sm sm:text-base">Agriculture &amp; Food Systems</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-tealBrand-bright transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
             </button>
-          </form>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-sector="education"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-white text-navy hover:bg-stonePaper"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand">02</span>
+                <span class="font-medium text-sm sm:text-base">Education &amp; Workforce Skills</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-sector="climate"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-white text-navy hover:bg-stonePaper"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand">03</span>
+                <span class="font-medium text-sm sm:text-base">Climate &amp; Renewable Energy</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-sector="livelihoods"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-white text-navy hover:bg-stonePaper"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand">04</span>
+                <span class="font-medium text-sm sm:text-base">Livelihoods &amp; Gender Inclusion</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-sector="trade"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-white text-navy hover:bg-stonePaper"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand">05</span>
+                <span class="font-medium text-sm sm:text-base">Trade &amp; MSME Development</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-sector="governance"
+              class="sector-btn w-full text-left px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 transition-colors bg-white text-navy hover:bg-stonePaper"
+            >
+              <div class="flex items-center gap-4">
+                <span class="sector-num font-serif text-sm font-medium text-tealBrand">06</span>
+                <span class="font-medium text-sm sm:text-base">Public Policy &amp; Governance</span>
+              </div>
+              <svg class="sector-arrow w-4 h-4 shrink-0 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Right: Live Editorial Sector Dossier -->
+          <div class="lg:col-span-7">
+            <div id="sector-dossier" class="bg-white rounded-2xl border border-slate-200 p-7 sm:p-10 shadow-sm min-h-[380px] flex flex-col justify-between transition-opacity duration-200">
+              <div>
+                <div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                  <div>
+                    <span id="sector-kicker" class="text-[11px] font-bold uppercase tracking-[0.22em] text-tealBrand">Sector 01 &bull; Practice Dossier</span>
+                    <h3 id="sector-title" class="mt-1.5 font-serif font-medium text-2xl sm:text-3xl text-navy">
+                      Agriculture &amp; Food Systems
+                    </h3>
+                  </div>
+                  <div id="sector-icon-box" class="w-12 h-12 rounded-xl bg-tealBrand-soft text-tealBrand flex items-center justify-center shrink-0">
+                    <!-- Populated cleanly via JS -->
+                  </div>
+                </div>
+
+                <p id="sector-lead" class="mt-6 text-base text-muted leading-relaxed">
+                  Measuring technology adoption, agronomy outcomes, and smallholder resilience across Kenya&rsquo;s rural food systems with experimental and value-chain rigor.
+                </p>
+
+                <div class="mt-6">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-3">Representative Focus Areas</p>
+                  <ul id="sector-points" class="space-y-2.5 text-sm text-ink">
+                    <!-- Populated via JS -->
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div id="sector-tags" class="flex flex-wrap gap-2">
+                  <!-- Populated via JS -->
+                </div>
+                <button
+                  id="sector-inquire-btn"
+                  type="button"
+                  class="shrink-0 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-navy hover:text-tealBrand transition-colors"
+                >
+                  Commission a study here
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Bespoke Mandate Strip -->
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200 px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal">
+          <p class="text-sm text-muted">
+            <strong class="font-semibold text-navy">Working on a cross-sector or custom research mandate?</strong> Our analytical methods extend beyond the six domains above to tailored socio-economic and institutional studies.
+          </p>
+          <button
+            id="bespoke-cta-btn"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+          >
+            Inquire Under &ldquo;Other&rdquo;
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="bg-navy border-t border-white/10 text-gray-400 py-10 text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-      <div>
-        <p class="font-bold text-white text-base">SL IMPACT LIMITED</p>
-        <p class="text-xs text-gray-400 mt-1">Structure &amp; Logic for Impact  •  Reg. No. PVT-8LU7MJ6Y</p>
+    <!-- ==================== 4. WHAT WE DO / CORE CAPABILITIES (DALBERG EDITORIAL ACCORDION) ==================== -->
+    <section id="capabilities" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-slate-200 reveal">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand mb-3">
+              <span class="w-6 h-[1.5px] bg-tealBrand"></span>
+              What We Do
+            </div>
+            <h2 class="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight text-navy">
+              Method-Driven Research, Data &amp; Advisory Capabilities
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Our practice is organized around core empirical capabilities—combining high-frequency field execution, statistical evaluation, and spatial advisory.
+            </p>
+          </div>
+        </div>
+
+        <!-- Editorial Expandable Practice Dossiers (Zero generic cards, inspired by Dalberg What We Do) -->
+        <div class="divide-y divide-slate-200 border-b border-slate-200 reveal">
+          <!-- Practice Area 01 -->
+          <div class="accordion-item" data-open="true">
+            <button
+              type="button"
+              class="accordion-trigger w-full py-7 sm:py-8 flex items-start sm:items-center justify-between gap-6 text-left group focus:outline-none"
+              aria-expanded="true"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
+                <span class="font-serif text-lg sm:text-xl text-tealBrand font-medium">01</span>
+                <div>
+                  <h3 class="font-serif font-medium text-2xl sm:text-3xl text-navy group-hover:text-tealBrand transition-colors">
+                    Survey Operations &amp; Field Data Collection
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">CAPI instrument engineering, household listing, enumerator management, and qualitative fieldwork.</p>
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center shrink-0 text-navy group-hover:border-tealBrand group-hover:text-tealBrand transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="pb-8 sm:pl-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">CAPI &amp; XLSForm Engineering</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Skip-logic coding, range constraints, GPS geofencing, and dual-language translation in KoboToolbox, ODK, and SurveyCTO.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Listing &amp; Sampling Frames</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Rapid GPS-tagged village and cluster household listing with nightly uploads for transparent random sampling.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Team Training &amp; Supervision</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Local multilingual recruitment, gender-balanced enumerators for sex matching, field pretests, and cluster supervision.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Qualitative &amp; Digital Onboarding</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Structured Focus Group Discussions, Key Informant Interviews, and standardized respondent onboarding onto digital tools.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Area 02 -->
+          <div class="accordion-item" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full py-7 sm:py-8 flex items-start sm:items-center justify-between gap-6 text-left group focus:outline-none"
+              aria-expanded="false"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
+                <span class="font-serif text-lg sm:text-xl text-tealBrand font-medium">02</span>
+                <div>
+                  <h3 class="font-serif font-medium text-2xl sm:text-3xl text-navy group-hover:text-tealBrand transition-colors">
+                    Monitoring, Evaluation &amp; Applied Research
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">Impact evaluations, econometric analysis, gender &amp; empowerment indices, and policy diagnostics.</p>
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center shrink-0 text-navy group-hover:border-tealBrand group-hover:text-tealBrand transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="pb-8 sm:pl-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Baseline, Midline &amp; Endline M&amp;E</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Donor-aligned mixed-methods evaluations tracking performance indicators rigorously against results frameworks.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Econometrics &amp; Data Pipelines</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Experimental and quasi-experimental modeling, panel datasets, and reproducible Stata, R, and Python analysis scripts.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Gender &amp; Social Inclusion</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Quantitative empowerment analysis (including pro-WEAI) and inclusive qualitative studies centered on women and youth.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Value Chain &amp; Policy Briefs</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Market systems diagnostics, institutional reviews, and clear executive briefs translating data into policy action.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Area 03 -->
+          <div class="accordion-item" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full py-7 sm:py-8 flex items-start sm:items-center justify-between gap-6 text-left group focus:outline-none"
+              aria-expanded="false"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
+                <span class="font-serif text-lg sm:text-xl text-tealBrand font-medium">03</span>
+                <div>
+                  <h3 class="font-serif font-medium text-2xl sm:text-3xl text-navy group-hover:text-tealBrand transition-colors">
+                    Geospatial Analytics, Strategy &amp; Climate Advisory
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">QGIS spatial validation, feasibility studies, geosolar advisory, and strategic planning.</p>
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center shrink-0 text-navy group-hover:border-tealBrand group-hover:text-tealBrand transition-colors">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="pb-8 sm:pl-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">QGIS Mapping &amp; Geo-Validation</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Spatial verification of household, farm, and institutional records to map service coverage and geographic trends.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Feasibility &amp; Market Strategy</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Demand diagnostics, financial viability models, and expansion strategies for enterprises, cooperatives, and investors.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Clean Energy &amp; Geosolar</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Site suitability assessments, productive-use-of-energy diagnostics, and socio-economic analysis for climate resilience.</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-stonePaper border border-slate-200/80">
+                    <h4 class="font-semibold text-sm text-navy">Institutional Strategy &amp; KPIs</h4>
+                    <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Strategic planning frameworks and executive performance dashboards built for leadership teams and boards.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Understated Technical Stack Bar -->
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 reveal">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Core Technical Stack</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">KoboToolbox</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">ODK &amp; SurveyCTO</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">Stata</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">R &amp; Python</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">QGIS</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy">Mixed-Methods M&amp;E</span>
+          </div>
+        </div>
       </div>
-      <div class="text-center sm:text-right">
-        <p>&copy; 2026 SL IMPACT LIMITED. All Rights Reserved.</p>
-        <p class="text-xs text-gray-500 mt-1">Kenya</p>
+    </section>
+
+    <!-- ==================== 5. QUALITY ASSURANCE & ETHICS STANDARDS ==================== -->
+    <section id="standards" class="py-20 lg:py-28 bg-stonePaper border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand mb-3">
+            <span class="w-6 h-[1.5px] bg-tealBrand"></span>
+            Quality Assurance &amp; Governance
+          </div>
+          <h2 class="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight text-navy">
+            Four-Stage Data Integrity Pipeline
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+            Every study follows verifiable safeguards aligned with international research ethics and the Kenya Data Protection Act—preventing field drift from day one.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <!-- Stage 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-serif text-3xl font-medium text-tealBrand">01</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-stonePaper text-slate-500">Pre-Launch</span>
+              </div>
+              <h3 class="font-serif font-medium text-xl text-navy">Design &amp; CAPI Coding</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Forward and back-translation into local languages, rigorous skip-logic verification, range checks, GPS capture, and written safeguarding agreements.
+              </p>
+            </div>
+            <div class="mt-6 h-1 w-12 rounded-full bg-navy"></div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-serif text-3xl font-medium text-tealBrand">02</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-stonePaper text-slate-500">Calibration</span>
+              </div>
+              <h3 class="font-serif font-medium text-xl text-navy">Training &amp; Pretesting</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Structured classroom instruction, mock interviews, live piloting in non-sample communities, and joint debriefs to finalize timing and phrasing.
+              </p>
+            </div>
+            <div class="mt-6 h-1 w-12 rounded-full bg-tealBrand"></div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-serif text-3xl font-medium text-tealBrand">03</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-stonePaper text-slate-500">In-Field QA</span>
+              </div>
+              <h3 class="font-serif font-medium text-xl text-navy">Daily Checks &amp; Audits</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Automated daily Stata high-frequency checks, approximately 10% supervisor spot-checks, and approximately 10% independent household back-checks.
+              </p>
+            </div>
+            <div class="mt-6 h-1 w-12 rounded-full bg-navy"></div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-serif text-3xl font-medium text-tealBrand">04</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-stonePaper text-slate-500">Delivery</span>
+              </div>
+              <h3 class="font-serif font-medium text-xl text-navy">Clean Data &amp; Reporting</h3>
+              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+                Fully labeled long-format Stata datasets, reproducible cleaning scripts, English translations of open responses, and concise completion reports.
+              </p>
+            </div>
+            <div class="mt-6 h-1 w-12 rounded-full bg-tealBrand"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INSTITUTIONAL READINESS & ENGAGEMENT (MOVED TOWARDS THE END AS REQUESTED) ==================== -->
+    <section id="readiness" class="dark-atlas-bg text-white py-20 lg:py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left: Project Engagement Callout -->
+          <div class="lg:col-span-6 reveal">
+            <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand-bright mb-5">
+              <span class="w-6 h-[1.5px] bg-tealBrand-bright"></span>
+              Partner With SL IMPACT LIMITED
+            </div>
+
+            <h2 class="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.12] text-white">
+              Rigorous Evidence, Field Precision &amp; Strategic Advisory
+            </h2>
+
+            <p class="mt-5 text-base text-slate-200 leading-relaxed max-w-xl">
+              From rapid baseline household surveys and digital extension evaluations to spatial feasibility studies, our team is ready to mobilize on your Terms of Reference anywhere in Kenya.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-4">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-tealBrand hover:bg-tealBrand-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-lg shadow-black/25">
+                Discuss a Project or TOR
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#capabilities" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-colors">
+                Explore Capabilities
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Institutional Readiness Panel (Nationwide, CAPI/Stata, Registered & Tax-Compliant) -->
+          <div class="lg:col-span-6 reveal">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
+              <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-tealBrand-bright mb-5">Institutional Readiness</p>
+
+              <div class="space-y-5">
+                <div class="flex items-start gap-4 pb-5 border-b border-white/10">
+                  <div class="w-10 h-10 rounded-xl bg-tealBrand/30 border border-teal-400/30 flex items-center justify-center shrink-0 text-teal-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif font-medium text-white text-lg">Nationwide Kenya Operations</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                      Mobilizing NACOSTI and county approvals, local-language field teams, and rural or urban logistics across all Kenyan regions.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4 pb-5 border-b border-white/10">
+                  <div class="w-10 h-10 rounded-xl bg-tealBrand/30 border border-teal-400/30 flex items-center justify-center shrink-0 text-teal-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif font-medium text-white text-lg">CAPI to Reproducible Stata Pipelines</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                      KoboToolbox, ODK, SurveyCTO, Stata, R, Python, and QGIS integrated into encrypted, auditable research workflows.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-tealBrand/30 border border-teal-400/30 flex items-center justify-center shrink-0 text-teal-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif font-medium text-white text-lg">Registered &amp; Tax-Compliant Firm</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                      Kenyan Private Limited Company in good statutory standing with active KRA compliance. Incorporation and tax certificates are furnished directly upon formal RFP or procurement request.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & PROJECT / RFP INQUIRY ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left: Contact Details -->
+          <div class="lg:col-span-5 reveal">
+            <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-tealBrand mb-3">
+              <span class="w-6 h-[1.5px] bg-tealBrand"></span>
+              Get In Touch
+            </div>
+            <h2 class="font-serif font-medium text-3xl sm:text-4xl text-navy leading-tight">
+              Start a Conversation or Share a TOR
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+              Commissioning a household survey, program evaluation, spatial study, or bespoke advisory assignment in Kenya? Reach out directly for a tailored technical approach and budget estimate.
+            </p>
+
+            <div class="mt-8 border-t border-slate-200 divide-y divide-slate-200">
+              <div class="py-4 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Direct Email</p>
+                  <a href="mailto:slimpact2023@gmail.com" class="mt-1 block text-sm font-semibold text-navy hover:text-tealBrand break-all">
+                    slimpact2023@gmail.com
+                  </a>
+                </div>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="mt-3 px-3 py-1 rounded-md border border-slate-200 text-xs font-semibold text-tealBrand hover:bg-tealBrand-soft transition-colors"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div class="py-4">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Telephone</p>
+                <a href="tel:+254702807709" class="mt-1 block text-sm font-semibold text-navy hover:text-tealBrand">
+                  +254 702 807 709
+                </a>
+              </div>
+
+              <div class="py-4">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Office &amp; Coverage</p>
+                <p class="mt-1 text-sm font-semibold text-navy">Operations: Nationwide across Kenya</p>
+                <p class="mt-1 text-xs text-muted leading-relaxed">
+                  Registered Office: Uthiru, Kenya<br />
+                  Postal Address: G4S&ndash;ABC Place, Waiyaki Way, 00200 City Square, Nairobi
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Project / RFP Inquiry Form -->
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-stonePaper rounded-2xl border border-slate-200 p-6 sm:p-9">
+              <h3 class="font-serif font-medium text-2xl text-navy">Project &amp; RFP Inquiry Brief</h3>
+              <p class="text-sm text-muted mt-1">
+                Complete the details below to open a pre-formatted email inquiry or copy the brief straight to your clipboard.
+              </p>
+
+              <form id="inquiry-form" class="mt-6 space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Full Name *</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Jane Wanjiku"
+                      class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                    />
+                  </div>
+                  <div>
+                    <label for="org" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Organization *</label>
+                    <input
+                      id="org"
+                      name="org"
+                      type="text"
+                      required
+                      placeholder="Institution / NGO / Company"
+                      class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Work Email *</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="name@organization.org"
+                      class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                    />
+                  </div>
+                  <div>
+                    <label for="service-area" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Service Area *</label>
+                    <select
+                      id="service-area"
+                      name="serviceArea"
+                      required
+                      class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                    >
+                      <option value="Survey Operations & Field Data Collection">Survey Operations &amp; Field Data Collection</option>
+                      <option value="Monitoring, Evaluation & Applied Research">Monitoring, Evaluation &amp; Applied Research</option>
+                      <option value="Geospatial Analytics, Strategy & Climate Advisory">Geospatial Analytics, Strategy &amp; Climate Advisory</option>
+                      <option value="Comprehensive / Full Evaluation Mandate">Comprehensive / Full Evaluation Mandate</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Conditional Custom Service Field when "Other" is selected -->
+                <div id="other-service-wrapper" class="hidden">
+                  <label for="other-service" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
+                    Specify Your Service Need *
+                  </label>
+                  <input
+                    id="other-service"
+                    name="otherService"
+                    type="text"
+                    placeholder="e.g., Custom sector study, data audit, training workshop..."
+                    class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                  />
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Project Scope &amp; Timeline *</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share your study geography, approximate sample size or deliverables, and expected timeline..."
+                    class="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-tealBrand focus:border-tealBrand"
+                  ></textarea>
+                </div>
+
+                <!-- Inline Feedback Box -->
+                <div id="form-feedback" class="hidden rounded-xl p-4 text-sm border" role="status" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy hover:bg-tealBrand text-white font-semibold text-sm transition-colors shadow-sm"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                    </svg>
+                    Send via Email Client
+                  </button>
+                  <button
+                    id="copy-brief-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-navy font-semibold text-sm transition-colors"
+                  >
+                    Copy Inquiry Brief
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-navy-dark text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="font-sans font-bold text-lg tracking-[0.06em] text-white">
+            SL IMPACT <span class="font-medium text-tealBrand-bright">LIMITED</span>
+          </div>
+          <p class="mt-1.5 text-[11px] uppercase tracking-[0.22em] text-slate-400">Structure &amp; Logic for Impact</p>
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+            Kenyan research, survey operations, monitoring &amp; evaluation, and geospatial advisory firm serving development partners, institutions, and enterprises nationwide.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#about" class="hover:text-tealBrand-bright transition-colors">About</a></li>
+            <li><a href="#sectors" class="hover:text-tealBrand-bright transition-colors">Sectors We Serve</a></li>
+            <li><a href="#capabilities" class="hover:text-tealBrand-bright transition-colors">What We Do</a></li>
+            <li><a href="#standards" class="hover:text-tealBrand-bright transition-colors">Quality Standards</a></li>
+            <li><a href="#readiness" class="hover:text-tealBrand-bright transition-colors">Partner With Us</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4">Connect</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>Kenya (Nationwide Operations)</li>
+            <li>Registered Office: Uthiru, Kenya</li>
+            <li>Email: <a href="mailto:slimpact2023@gmail.com" class="text-slate-200 hover:text-tealBrand-bright">slimpact2023@gmail.com</a></li>
+            <li>Tel: <a href="tel:+254702807709" class="text-slate-200 hover:text-tealBrand-bright">+254 702 807 709</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>All rights reserved.</p>
+        <p>Registered Kenyan Private Limited Company &bull; KRA Tax Compliant</p>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Menu JS Script -->
+  <!-- Floating Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-navy text-white px-4 py-3 text-sm font-medium shadow-xl border border-teal-400/40"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- ==================== 9. INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const icon = document.getElementById('menu-icon');
+    (function () {
+      'use strict';
 
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-      if (menu.classList.contains('hidden')) {
-        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-      } else {
-        icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+      // ---------------------------------------------------------
+      // 1. Toast Notification & Clipboard Helpers (iFrame-safe)
+      // ---------------------------------------------------------
+      var toastTimer = null;
+      var toastEl = document.getElementById('toast');
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 3200);
       }
-    });
 
-    // Close menu when link is clicked
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.add('hidden');
-        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      function copyTextToClipboard(text) {
+        try {
+          var tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.top = '-9999px';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, tempArea.value.length);
+          var copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          return copied;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 2. Mobile Navigation Drawer
+      // ---------------------------------------------------------
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+      var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isCurrentlyOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+          setMobileMenu(!isCurrentlyOpen);
+        });
+      }
+
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
       });
-    });
+
+      // ---------------------------------------------------------
+      // 3. Interactive Sector Practice Dossier
+      // ---------------------------------------------------------
+      var sectorData = {
+        agriculture: {
+          kicker: 'Sector 01 • Practice Dossier',
+          title: 'Agriculture & Food Systems',
+          lead: 'Measuring technology adoption, agronomy outcomes, and smallholder resilience across Kenya’s rural food systems with experimental and value-chain rigor.',
+          serviceArea: 'Survey Operations & Field Data Collection',
+          points: [
+            'Baseline, midline, and endline smallholder household surveys across rural farming counties.',
+            'Digital agricultural extension evaluations, input adoption tracking, and yield diagnostics.',
+            'Commodity value-chain assessments, cooperative diagnostics, and post-harvest loss studies.'
+          ],
+          tags: ['CAPI Household Surveys', 'Value Chains', 'Digital Extension', 'Stata Econometrics'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg>'
+        },
+        education: {
+          kicker: 'Sector 02 • Practice Dossier',
+          title: 'Education & Workforce Skills',
+          lead: 'Evaluating vocational training, institutional effectiveness, and youth school-to-work transitions with mixed-methods precision.',
+          serviceArea: 'Monitoring, Evaluation & Applied Research',
+          points: [
+            'TVET and higher-education institutional assessments, tracer studies, and graduate employment tracking.',
+            'Classroom observation protocols, curriculum relevance studies, and skills-gap surveys.',
+            'Employer demand diagnostics linking training institutions to regional labor markets.'
+          ],
+          tags: ['Tracer Studies', 'TVET Assessments', 'Mixed-Methods M&E', 'Institutional Audits'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" /></svg>'
+        },
+        climate: {
+          kicker: 'Sector 03 • Practice Dossier',
+          title: 'Climate & Renewable Energy',
+          lead: 'Combining spatial analytics, community surveys, and feasibility modeling to guide climate resilience and clean-energy investments.',
+          serviceArea: 'Geospatial Analytics, Strategy & Climate Advisory',
+          points: [
+            'Geosolar site-suitability mapping, productive-use-of-energy diagnostics, and off-grid demand studies.',
+            'Climate adaptation baselines, natural resource governance reviews, and vulnerability mapping.',
+            'QGIS spatial verification of community infrastructure, energy access, and environmental indicators.'
+          ],
+          tags: ['QGIS Spatial Analysis', 'Geosolar Advisory', 'Climate Resilience', 'Feasibility Studies'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>'
+        },
+        livelihoods: {
+          kicker: 'Sector 04 • Practice Dossier',
+          title: 'Livelihoods & Gender Inclusion',
+          lead: 'Capturing household welfare, financial inclusion, and women’s empowerment outcomes with ethical, gender-sensitive field protocols.',
+          serviceArea: 'Monitoring, Evaluation & Applied Research',
+          points: [
+            'Gender equality and social inclusion (GESI) assessments and quantitative empowerment indices (pro-WEAI).',
+            'Respondent-enumerator sex-matched household interviews and youth livelihood impact evaluations.',
+            'Social protection, savings-group, and rural resilience diagnostics across diverse Kenyan counties.'
+          ],
+          tags: ['pro-WEAI & GESI', 'Sex-Matched Teams', 'Qualitative FGDs', 'Impact Evaluation'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>'
+        },
+        trade: {
+          kicker: 'Sector 05 • Practice Dossier',
+          title: 'Trade & MSME Development',
+          lead: 'Delivering enterprise surveys, market diagnostics, and growth feasibility studies for businesses, cooperatives, and development investors.',
+          serviceArea: 'Geospatial Analytics, Strategy & Climate Advisory',
+          points: [
+            'MSME baseline surveys, credit-access diagnostics, and enterprise performance benchmarking.',
+            'Regional market-entry assessments, supply-chain mapping, and customer demand studies.',
+            'Financial viability modeling and strategic expansion plans for private and cooperative ventures.'
+          ],
+          tags: ['Enterprise Surveys', 'Market Diagnostics', 'MSME Growth', 'Feasibility Modeling'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>'
+        },
+        governance: {
+          kicker: 'Sector 06 • Practice Dossier',
+          title: 'Public Policy & Governance',
+          lead: 'Supporting county governments, public agencies, and civil society with empirical service-delivery audits and policy research.',
+          serviceArea: 'Monitoring, Evaluation & Applied Research',
+          points: [
+            'Citizen satisfaction surveys, public service-delivery scorecards, and county baseline assessments.',
+            'Policy impact analysis, regulatory compliance reviews, and institutional capacity diagnostics.',
+            'Clear executive policy briefs and stakeholder validation workshops grounded in primary data.'
+          ],
+          tags: ['Policy Research', 'Service Delivery Audits', 'Stakeholder KIIs', 'Executive Briefs'],
+          icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18" /></svg>'
+        }
+      };
+
+      var activeSectorKey = 'agriculture';
+      var sectorButtons = document.querySelectorAll('.sector-btn');
+      var dossierEl = document.getElementById('sector-dossier');
+      var kickerEl = document.getElementById('sector-kicker');
+      var titleEl = document.getElementById('sector-title');
+      var iconBoxEl = document.getElementById('sector-icon-box');
+      var leadEl = document.getElementById('sector-lead');
+      var pointsEl = document.getElementById('sector-points');
+      var tagsEl = document.getElementById('sector-tags');
+      var sectorInquireBtn = document.getElementById('sector-inquire-btn');
+
+      function renderSector(key) {
+        var data = sectorData[key];
+        if (!data || !dossierEl) return;
+        activeSectorKey = key;
+
+        // Update active state on tab buttons
+        sectorButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-sector') === key;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.classList.toggle('bg-navy', isSelected);
+          btn.classList.toggle('text-white', isSelected);
+          btn.classList.toggle('bg-white', !isSelected);
+          btn.classList.toggle('text-navy', !isSelected);
+          btn.classList.toggle('hover:bg-stonePaper', !isSelected);
+
+          var numSpan = btn.querySelector('.sector-num');
+          var arrowSvg = btn.querySelector('.sector-arrow');
+          if (numSpan) {
+            numSpan.classList.toggle('text-tealBrand-bright', isSelected);
+            numSpan.classList.toggle('text-tealBrand', !isSelected);
+          }
+          if (arrowSvg) {
+            arrowSvg.classList.toggle('text-tealBrand-bright', isSelected);
+            arrowSvg.classList.toggle('text-slate-400', !isSelected);
+            arrowSvg.classList.toggle('translate-x-0.5', isSelected);
+          }
+        });
+
+        // Smooth fade update
+        dossierEl.style.opacity = '0.45';
+        setTimeout(function () {
+          if (kickerEl) kickerEl.textContent = data.kicker;
+          if (titleEl) titleEl.textContent = data.title;
+          if (iconBoxEl) iconBoxEl.innerHTML = data.icon;
+          if (leadEl) leadEl.textContent = data.lead;
+
+          if (pointsEl) {
+            pointsEl.innerHTML = '';
+            data.points.forEach(function (pt) {
+              var li = document.createElement('li');
+              li.className = 'flex items-start gap-2.5';
+              li.innerHTML = '<span class="mt-2 w-1.5 h-1.5 rounded-full bg-tealBrand shrink-0"></span><span></span>';
+              li.querySelector('span:last-child').textContent = pt;
+              pointsEl.appendChild(li);
+            });
+          }
+
+          if (tagsEl) {
+            tagsEl.innerHTML = '';
+            data.tags.forEach(function (tag) {
+              var span = document.createElement('span');
+              span.className = 'px-3 py-1 rounded-full bg-stonePaper border border-slate-200 text-xs font-medium text-navy';
+              span.textContent = tag;
+              tagsEl.appendChild(span);
+            });
+          }
+
+          dossierEl.style.opacity = '1';
+        }, 120);
+      }
+
+      sectorButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderSector(btn.getAttribute('data-sector'));
+        });
+      });
+
+      // Initialize default sector dossier
+      renderSector('agriculture');
+
+      // ---------------------------------------------------------
+      // 4. Capabilities Editorial Accordion
+      // ---------------------------------------------------------
+      var accordionItems = document.querySelectorAll('.accordion-item');
+      accordionItems.forEach(function (item) {
+        var trigger = item.querySelector('.accordion-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          var isOpen = item.getAttribute('data-open') === 'true';
+          // Close all other items for clean editorial rhythm
+          accordionItems.forEach(function (other) {
+            other.setAttribute('data-open', 'false');
+            var otherTrigger = other.querySelector('.accordion-trigger');
+            if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+          });
+          // Toggle clicked item
+          var nextState = !isOpen;
+          item.setAttribute('data-open', nextState ? 'true' : 'false');
+          trigger.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 5. Scroll Reveal Observer
+      // ---------------------------------------------------------
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // ---------------------------------------------------------
+      // 6. Contact & Project Inquiry Form Logic
+      // ---------------------------------------------------------
+      var serviceSelect = document.getElementById('service-area');
+      var otherWrapper = document.getElementById('other-service-wrapper');
+      var otherInput = document.getElementById('other-service');
+      var messageInput = document.getElementById('message');
+      var inquiryForm = document.getElementById('inquiry-form');
+      var formFeedback = document.getElementById('form-feedback');
+      var copyEmailBtn = document.getElementById('copy-email-btn');
+      var copyBriefBtn = document.getElementById('copy-brief-btn');
+      var bespokeCtaBtn = document.getElementById('bespoke-cta-btn');
+      var contactSection = document.getElementById('contact');
+
+      function syncOtherField() {
+        if (!serviceSelect || !otherWrapper || !otherInput) return;
+        var isOther = serviceSelect.value === 'Other';
+        otherWrapper.classList.toggle('hidden', !isOther);
+        otherInput.required = isOther;
+        if (!isOther) otherInput.value = '';
+      }
+
+      if (serviceSelect) {
+        serviceSelect.addEventListener('change', syncOtherField);
+        syncOtherField();
+      }
+
+      // Commission a study from the active Sector Dossier
+      if (sectorInquireBtn) {
+        sectorInquireBtn.addEventListener('click', function () {
+          var current = sectorData[activeSectorKey];
+          if (current && serviceSelect) {
+            serviceSelect.value = current.serviceArea;
+            syncOtherField();
+          }
+          if (current && messageInput && !messageInput.value.trim()) {
+            messageInput.value = 'Inquiry regarding ' + current.title + ' — ';
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          if (messageInput) {
+            setTimeout(function () {
+              messageInput.focus();
+            }, 450);
+          }
+        });
+      }
+
+      // Bespoke CTA pre-selects "Other"
+      if (bespokeCtaBtn) {
+        bespokeCtaBtn.addEventListener('click', function () {
+          if (serviceSelect) {
+            serviceSelect.value = 'Other';
+            syncOtherField();
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          if (otherInput) {
+            setTimeout(function () {
+              otherInput.focus();
+            }, 450);
+          }
+        });
+      }
+
+      // Copy direct email
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          var ok = copyTextToClipboard('slimpact2023@gmail.com');
+          showToast(ok ? 'Email copied: slimpact2023@gmail.com' : 'Email: slimpact2023@gmail.com');
+        });
+      }
+
+      function showFormFeedback(type, text) {
+        if (!formFeedback) return;
+        formFeedback.className = 'rounded-xl p-4 text-sm border';
+        if (type === 'error') {
+          formFeedback.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+        } else {
+          formFeedback.classList.add('bg-tealBrand-soft', 'border-tealBrand/30', 'text-navy');
+        }
+        formFeedback.textContent = text;
+        formFeedback.classList.remove('hidden');
+      }
+
+      function validateAndBuildBrief() {
+        var nameVal = (document.getElementById('name')?.value || '').trim();
+        var orgVal = (document.getElementById('org')?.value || '').trim();
+        var emailVal = (document.getElementById('email')?.value || '').trim();
+        var areaVal = serviceSelect ? serviceSelect.value : '';
+        var otherVal = otherInput ? otherInput.value.trim() : '';
+        var msgVal = messageInput ? messageInput.value.trim() : '';
+
+        if (!nameVal || !orgVal || !emailVal || !msgVal) {
+          showFormFeedback('error', 'Please complete all required fields (Full Name, Organization, Work Email, and Project Scope) before sending.');
+          return null;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showFormFeedback('error', 'Please enter a valid work email address.');
+          return null;
+        }
+        if (areaVal === 'Other' && !otherVal) {
+          showFormFeedback('error', 'Please specify your service need under the "Other" option.');
+          if (otherInput) otherInput.focus();
+          return null;
+        }
+
+        var resolvedArea = areaVal === 'Other' ? 'Other — ' + otherVal : areaVal;
+        var subject = 'Project / RFP Inquiry: ' + resolvedArea + ' (' + orgVal + ')';
+        var body = [
+          'Dear SL IMPACT LIMITED Team,',
+          '',
+          'Name: ' + nameVal,
+          'Organization: ' + orgVal,
+          'Email: ' + emailVal,
+          'Service Area: ' + resolvedArea,
+          '',
+          'Project Scope & Timeline:',
+          msgVal,
+          '',
+          'Sent via SL IMPACT LIMITED Corporate Website'
+        ].join('\n');
+
+        return { subject: subject, body: body };
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var brief = validateAndBuildBrief();
+          if (!brief) return;
+
+          var mailtoUrl =
+            'mailto:slimpact2023@gmail.com?subject=' +
+            encodeURIComponent(brief.subject) +
+            '&body=' +
+            encodeURIComponent(brief.body);
+
+          showFormFeedback('success', 'Opening your email client with your formatted brief. You can also click "Copy Inquiry Brief" if you prefer pasting into webmail.');
+          showToast('Launching email draft to slimpact2023@gmail.com');
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', function () {
+          var brief = validateAndBuildBrief();
+          if (!brief) return;
+
+          var fullText = 'To: slimpact2023@gmail.com\nSubject: ' + brief.subject + '\n\n' + brief.body;
+          var copied = copyTextToClipboard(fullText);
+          if (copied) {
+            showFormFeedback('success', 'Inquiry brief copied to your clipboard. Paste it into an email to slimpact2023@gmail.com.');
+            showToast('Inquiry brief copied to clipboard');
+          } else {
+            showFormFeedback('error', 'Unable to access clipboard automatically. Please use "Send via Email Client" or email slimpact2023@gmail.com directly.');
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
